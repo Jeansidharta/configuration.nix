@@ -149,7 +149,21 @@ let
       programs.ghostty = {
         enable = true;
         enableZshIntegration = true;
-        settings = { };
+        settings = {
+          cursor-style = "block";
+          shell-integration-features = "no-cursor";
+          keybind = [
+            "clear"
+            "performable:ctrl+shift+v=paste_from_clipboard"
+            "performable:ctrl+shift+c=copy_to_clipboard"
+            "performable:*=search_selection"
+            "ctrl+shift+,=reload_config"
+            "ctrl+shift+p=toggle_command_palette"
+            "ctrl+==increase_font_size:1"
+            "ctrl+-=decrease_font_size:1"
+            "ctrl+shift+f=start_search"
+          ];
+        };
         systemd = {
           enable = true;
         };
