@@ -7,6 +7,7 @@
 }:
 let
   is_niri = config.programs.niri.enable;
+  is_mangowc = config.programs.mango.enable;
   is_hyprland = config.programs.hyprland.enable;
 
   dms = lib.getExe pkgs.dank-material-shell;
@@ -126,41 +127,41 @@ let
         in
         {
           services = {
-            wallpaper-timer = {
-              Unit = {
-                Description = "Change wallpaper at a constant interval";
-              };
-              Service =
-                let
-                  get-monitors-hyprland = "${pkgs.hyprland}/bin/hyprctl -j monitors | ${jq} --raw-output '.[].name'";
-                  get-monitors-niri = "${pkgs.niri}/bin/niri msg --json outputs | ${jq} --raw-output '.[].name'";
-                  get-monitors =
-                    if is_hyprland then
-                      get-monitors-hyprland
-                    else if is_niri then
-                      get-monitors-niri
-                    else
-                      builtins.throw "Unknown compositor used";
-                in
-                {
-                  Type = "oneshot";
-                  ExecStart = "${bash} ${(pkgs.writeScript "random-wallpaper" ''
-                    IFS=$'\n' read -d ''' -ra files <<< "$(${fselect} "abspath from ${wallpaper_dir} where is_image")"
-
-                    function put_wallpaper {
-                      random_index=$((RANDOM % ''${#files[@]}))
-                      wallpaper="''${files[$random_index]}"
-                      echo "Selecting $wallpaper for output $1"
-                      ${dms} ipc call wallpaper setFor "$1" "$wallpaper"
-                    }
-                    outputs_raw=$(${get-monitors})
-                    IFS=$'\n' read -d ''' -ra outputs <<< "$outputs_raw"
-                    for output in "''${outputs[@]}"; do
-                      put_wallpaper "$output"
-                    done
-                  '')}";
-                };
-            };
+            # wallpaper-timer = {
+            #   Unit = {
+            #     Description = "Change wallpaper at a constant interval";
+            #   };
+            #   Service =
+            #     let
+            #       get-monitors-hyprland = "${pkgs.hyprland}/bin/hyprctl -j monitors | ${jq} --raw-output '.[].name'";
+            #       get-monitors-niri = "${pkgs.niri}/bin/niri msg --json outputs | ${jq} --raw-output '.[].name'";
+            #       get-monitors =
+            #         if is_hyprland then
+            #           get-monitors-hyprland
+            #         else if is_niri then
+            #           get-monitors-niri
+            #         else
+            #           builtins.throw "Unknown compositor used";
+            #     in
+            #     {
+            #       Type = "oneshot";
+            #       ExecStart = "${bash} ${(pkgs.writeScript "random-wallpaper" ''
+            #         IFS=$'\n' read -d ''' -ra files <<< "$(${fselect} "abspath from ${wallpaper_dir} where is_image")"
+            #
+            #         function put_wallpaper {
+            #           random_index=$((RANDOM % ''${#files[@]}))
+            #           wallpaper="''${files[$random_index]}"
+            #           echo "Selecting $wallpaper for output $1"
+            #           ${dms} ipc call wallpaper setFor "$1" "$wallpaper"
+            #         }
+            #         outputs_raw=$(${get-monitors})
+            #         IFS=$'\n' read -d ''' -ra outputs <<< "$outputs_raw"
+            #         for output in "''${outputs[@]}"; do
+            #           put_wallpaper "$output"
+            #         done
+            #       '')}";
+            #     };
+            # };
           };
           timers = {
             wallpaper-timer = {
@@ -256,6 +257,27 @@ let
           };
         };
       }
+    else if is_mangowc then
+      { wayland.windowManager.mango.settings.bind = [
+            # Notifications
+            "SUPER,n,spawn,${dms} ipc notifications toggle" 
+            "SUPER+Shift,n,spawn,${dms} ipc notifications dismissAllPopups"
+
+            # Island
+            "SUPER,escape,spawn,${dms} ipc toggle"
+            "SUPER,m,spawn,${dms} ipc island toggle Media"
+            "SUPER,y,spawn,${dms} ipc island toggle ControlCenter"
+
+            "SUPER,s,spawn,${dms} ipc lock lock"
+            "SUPER,Space,spawn,${dms} ipc spotlight toggle"
+
+            "SUPER,v,spawn,${dms} ipc clipboard toggle"
+
+            # Audio / Music
+            "NONE,XF86AudioRaiseVolume,spawn,${dms} ipc audio increment 5"
+            "NONE,XF86AudioLowerVolume,spawn,${dms} ipc audio decrement 5"
+            "NONE,XF86AudioMute,spawn,${dms} ipc audio mute"
+      ]; }
     else
       throw "Unknown compositor used.";
 

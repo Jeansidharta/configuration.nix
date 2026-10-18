@@ -8,7 +8,7 @@
     ../modules/common/default.nix
 
     ../modules/desktop/default.nix
-    ../modules/desktop/niri/default.nix
+    ../modules/desktop/mangowc/default.nix
     ../modules/desktop/dank-material-shell/default.nix
 
     ../modules/systemd-networkd.nix
