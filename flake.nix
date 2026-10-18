@@ -102,10 +102,10 @@
       url = "github:YaLTeR/niri";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    mangowm = {
-      url = "github:mangowm/mango";
-      # inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    # mangowm = {
+    #   url = "github:mangowm/mango";
+    #   # inputs.nixpkgs.follows = "nixpkgs-unstable";
+    # };
     # walker = {
     #   url = "github:abenz1267/walker";
     #   inputs.nixpkgs.follows = "nixpkgs-unstable";
