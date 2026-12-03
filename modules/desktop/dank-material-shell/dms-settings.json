@@ -155,9 +155,10 @@
     }
   ],
   "currentThemeName": "green",
-  "customThemeFile": "/nix/store/canihpkyxdm2lp8ls4kr2kpbpihi8ym2-theme",
+  "customThemeFile": "/nix/store/dbbif7d7ysa1rji9mm9ds0pqfq8ddglb-theme",
   "radiusStrength": 38,
   "clockFormat": "24h",
+  "motionDuration": 0,
   "blurBorderEnabled": true,
   "blurBorderOpacity": 1,
   "useAutoLocation": true,
@@ -174,6 +175,7 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
@@ -187,10 +189,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -243,6 +247,7 @@
   "widgetColorMode": "default",
   "m3ElevationEnabled": false,
   "barElevationEnabled": false,
+  "controlCenterColumns": 8,
   "controlCenterWidgets": [
     {
       "enabled": true,
@@ -308,22 +313,22 @@
       "w": 4
     },
     {
+      "col": 0,
       "enabled": true,
       "h": 1,
       "id": "runningApps",
-      "w": 4,
+      "row": 4,
       "small": true,
-      "col": 0,
-      "row": 4
+      "w": 4
     },
     {
+      "col": 7,
       "enabled": true,
       "h": 1,
       "id": "edit",
+      "row": 4,
       "small": true,
-      "w": 1,
-      "col": 7,
-      "row": 4
+      "w": 1
     }
   ],
   "appLauncherGridColumns": 5,
@@ -384,30 +389,87 @@
     {
       "col": 2,
       "h": 1,
-      "id": "disk",
+      "id": "sysmon",
       "row": 4,
-      "w": 1
+      "w": 1,
+      "instanceId": "disk-4",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "disk",
+            "vals": ["space"],
+            "mount": "/",
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 0,
       "h": 1,
-      "id": "cpu",
+      "id": "sysmon",
       "row": 4,
-      "w": 1
+      "w": 1,
+      "instanceId": "cpu-5",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": ["usage", "temp"],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 1,
       "h": 1,
-      "id": "memory",
+      "id": "sysmon",
       "row": 4,
-      "w": 1
+      "w": 1,
+      "instanceId": "memory-6",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "memory",
+            "vals": ["used"],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "col": 3,
       "h": 1,
-      "id": "network",
+      "id": "sysmon",
       "row": 4,
-      "w": 3
+      "w": 3,
+      "instanceId": "network-7",
+      "config": {
+        "layout": "tiles",
+        "style": "icon",
+        "graphInterval": 300,
+        "metrics": [
+          {
+            "device": "net",
+            "vals": ["down", "up"],
+            "graph": true,
+            "on": true
+          }
+        ]
+      }
     }
   ],
   "dashOptions": {
@@ -482,65 +544,70 @@
       "innerPadding": 2,
       "island": true,
       "islandAlongOffset": 0,
+      "islandBatteryStyle": "duo",
       "islandCompactThickness": 38,
       "islandFloating": true,
       "islandHighContrast": false,
       "islandHomeCompactTight": false,
       "islandHomeLayout": [
         {
-          "id": "privacy",
-          "enabled": true
+          "enabled": true,
+          "id": "privacy"
         },
         {
-          "id": "media",
-          "enabled": true
+          "enabled": true,
+          "id": "media"
         },
         {
-          "id": "clock",
-          "enabled": true
+          "enabled": true,
+          "id": "clock"
         },
         {
-          "id": "notifications",
-          "enabled": true
+          "enabled": true,
+          "id": "notifications"
         },
         {
-          "id": "status",
-          "enabled": true
+          "enabled": true,
+          "id": "status"
         },
         {
-          "id": "weather",
-          "enabled": true
+          "enabled": true,
+          "id": "weather"
         },
         {
-          "id": "tray",
-          "enabled": true
+          "enabled": true,
+          "id": "tray"
         },
         {
-          "id": "volume",
-          "enabled": false
+          "enabled": false,
+          "id": "volume"
         },
         {
-          "id": "brightness",
-          "enabled": false
+          "enabled": false,
+          "id": "brightness"
         },
         {
-          "id": "workspaces",
-          "enabled": false
+          "enabled": false,
+          "id": "workspaces"
         }
       ],
       "islandHomeStatusContent": "connectivity",
       "islandInteractionMode": "click",
       "islandMediaClockVisible": true,
+      "islandNotch": false,
       "islandNotificationExpand": false,
       "islandNotificationPopups": true,
       "islandOuterGap": 4,
       "islandPalette": "default",
-      "islandPlacement": "edge",
+      "islandPlacement": "free",
       "islandReserveThickness": 40,
       "islandSatelliteBackground": true,
+      "islandSatelliteFollowInterfaceStyle": true,
       "islandSatelliteGap": 0,
       "islandSatelliteGothCorners": false,
       "islandSatellitePosition": "island",
+      "islandSatelliteTransparency": 1,
+      "islandSatellitesEnabled": true,
       "leftWidgets": [
         {
           "enabled": true,
@@ -548,6 +615,8 @@
         }
       ],
       "maximizeDetection": true,
+      "maximizeWidgetIcons": false,
+      "maximizeWidgetText": false,
       "name": "Main Bar",
       "noBackground": false,
       "openOnOverview": false,
@@ -569,14 +638,7 @@
       "widgetOutlineThickness": 1,
       "widgetPadding": 0,
       "widgetStyle": "flat",
-      "widgetTransparency": 1,
-      "islandNotch": false,
-      "islandSatellitesEnabled": true,
-      "maximizeWidgetIcons": false,
-      "maximizeWidgetText": false,
-      "islandBatteryStyle": "duo",
-      "islandSatelliteFollowInterfaceStyle": true,
-      "islandSatelliteTransparency": 1
+      "widgetTransparency": 1
     },
     {
       "autoHide": false,
@@ -627,20 +689,38 @@
         },
         {
           "enabled": true,
-          "id": "cpuUsage",
-          "minimumWidth": true
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": ["usage"]
+            }
+          ]
         },
         {
           "enabled": true,
-          "id": "memUsage",
-          "minimumWidth": true,
-          "showInGb": false
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": ["used"]
+            }
+          ]
         },
         {
-          "diskUsageMode": 0,
           "enabled": true,
-          "id": "diskUsage",
-          "mountPath": "/"
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "disk",
+              "vals": ["space"],
+              "mount": "/"
+            }
+          ],
+          "label": "both"
         },
         {
           "enabled": true,
@@ -704,5 +784,5 @@
       "trigger": "?"
     }
   },
-  "configVersion": 42
+  "configVersion": 50
 }
