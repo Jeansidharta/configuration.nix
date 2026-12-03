@@ -27,4 +27,8 @@
     sidharta = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIINLgv2FtZjgNolPqGu4mX/3uUM9bZcH5ykotEUgUxkR sidharta@buzz";
     system = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEFpLQiJKQKueADRxq1XQtZJOgNIAtPBcy615RXadyUw root@buzz";
   };
+  opal ={
+    sidharta = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJTv/bj1FYMeWw840nh2AIeddY95ZXBhHGnNtDixZD0p sidharta@opal-vnic";
+    system="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKd3J8gu16nibXciR7gR0vJIfsWoLcv3K9Q9j8JRtdhc root@opal-vnic";
+  };   
 }

@@ -46,7 +46,9 @@ in
     };
     wifi = {
       file = ./wifi.age;
-      owner = lib.mkIf (config.networking.hostName == "basalt" || config.networking.hostName == "obsidian") "wpa_supplicant";
+      owner = lib.mkIf (
+        config.networking.hostName == "basalt" || config.networking.hostName == "obsidian"
+      ) "wpa_supplicant";
     };
     weron-base-password = {
       file = ./weron-base-password.age;
@@ -67,6 +69,14 @@ in
   // (forObsidian {
     wg-lsbots-key = {
       file = ./wg-lsbots-key-obsidian.age;
+    };
+    wg-sidharta-key = {
+      file = ./wg-sidharta-key-obsidian.age;
+    };
+  })
+  // (forCalcite {
+    wg-sidharta-key = {
+      file = ./wg-sidharta-key-calcite.age;
     };
   })
   // (forGraphite {

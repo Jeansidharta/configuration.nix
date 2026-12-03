@@ -12,6 +12,8 @@
 
     ./hardware-configuration.nix
     ./disko-config.nix
+
+    ../../modules/wireguard-sidharta.nix
   ];
   home-manager.users.sidharta.imports = [
     ./home-manager.nix
@@ -60,6 +62,11 @@
   ];
   networking.firewall.allowedUDPPorts = [
     # 8472 # k3s, flannel: required if using multi-node for inter-node networking
+  ];
+
+  networking.wireguard.interfaces.wg-sidharta.ips = [
+    "fd00::20/64"
+    "10.111.0.3/24"
   ];
 
   services.k3s = {

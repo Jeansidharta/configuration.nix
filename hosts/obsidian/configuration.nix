@@ -20,6 +20,7 @@
     ./hardware-configuration.nix
     ./disko-config.nix
     ../../modules/wireguard-lsbots.nix
+    ../../modules/wireguard-sidharta.nix
   ];
   home-manager.users.sidharta.imports = [
     ./home-manager.nix
@@ -32,6 +33,10 @@
     wireguard.interfaces.wg-lsbots.ips = [
       "fd10::2/64"
       "10.1.0.2/16"
+    ];
+    wireguard.interfaces.wg-sidharta.ips = [
+      "fd00::10/64"
+      "10.111.0.2/24"
     ];
     wireless = {
       secretsFile = config.age.secrets.wifi.path;

@@ -24,6 +24,14 @@ in
   "weron-base-password.age".publicKeys = allPublicKeys;
   "weron-base-key.age".publicKeys = allPublicKeys;
   "wifi.age".publicKeys = allPublicKeys;
+  "wg-sidharta-key-obsidian.age".publicKeys = [
+    keys.obsidian.system
+    keys.obsidian.sidharta
+  ];
+  "wg-sidharta-key-calcite.age".publicKeys = [
+    keys.calcite.system
+    keys.calcite.sidharta
+  ];
   "wg-lsbots-key-obsidian.age".publicKeys = [
     keys.obsidian.system
     keys.obsidian.sidharta
